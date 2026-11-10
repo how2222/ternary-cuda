@@ -18,3 +18,13 @@ uint8_t *pack5(int n, const int8_t *weights) //weights must have a size of 5*n
 
         return encoded_weights;
     }
+
+void unpack5(int n, uint8_t *packed, int8_t *weights) { // n is the number of groups of 5 weights
+    for (int k = 0; k < n; k++) {
+        for (int i = 0; i < 5; i++) {
+            weights[i] = (packed[k] % 3) - 1;
+            packed[k] /= 3;
+        }
+    }
+}
+

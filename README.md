@@ -33,6 +33,7 @@ Three initial encoding strategies:
 ## Hardware
 
 NVIDIA RTX 2060 (6 GB).
+
 T100
 
 ## Status
