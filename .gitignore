@@ -1,0 +1,7 @@
+build/
+*.o
+*.out
+__pycache__/
+.ipynb_checkpoints/
+benchmarks/results/*
+!benchmarks/results/.gitkeep
