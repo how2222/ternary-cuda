@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 
 // Declares mathematical operations on ternary tensors.
 //
@@ -10,3 +11,4 @@
 //
 // The goal is to compute directly from compressed ternary
 // weights without fully decompressing them in GPU memory.
+std::vector<float> bitcos_ternary_gemv(int n, int m, const std::vector<uint8_t> P, const std::vector<uint8_t> S, const std::vector<float> x);

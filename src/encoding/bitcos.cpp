@@ -15,19 +15,15 @@ std::pair<std::vector<uint8_t>, std::vector<uint8_t>> bitcos_encode(int n, int8_
         if (i % 8 == 0)
             P.push_back(0);
             
-        if (weights[i] == 0) {
-            P[i / 8] &= ~(1u << (i % 8));
-        }
-            
         if (weights[i] == -1) {
-            S[k / 8] |= (1u << (k % 8));
-            P[i / 8] |= (1u << (i % 8));
+            S[k / 8] |= (1u << (7 - k % 8));
+            P[i / 8] |= (1u << (7 - i % 8));
             k++;
         }
            
         if (weights[i] == 1) {
-            S[k / 8] &= ~(1u << (k % 8));
-            P[i / 8] |= (1u << (i % 8));
+            S[k / 8] &= ~(1u << (7 - k % 8));
+            P[i / 8] |= (1u << (7 - i % 8));
             k++;
         }
     }
