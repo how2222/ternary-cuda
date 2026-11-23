@@ -23,12 +23,11 @@ std::vector<float> bitcos_ternary_gemv(int n, int m, const std::vector<uint8_t> 
             k++;
         }
 
-        if (i % m == 0 && i > 1) {
+        if ((i + 1)% m == 0) {
             Wx.push_back(SUM);
             SUM = 0;
         }
     }
-    Wx.push_back(SUM); // because the encoding is not exactly aligned on bytes (it can be for example less than 2 bytes but more than 1 byte)
 
     return Wx;
 }
